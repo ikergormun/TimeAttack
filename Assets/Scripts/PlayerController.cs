@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float jumpBuffer = 0.1f;   // Margen si pulsas antes de tocar el suelo
     [SerializeField] LayerMask groundLayer;
 
+    Animator an;
     Rigidbody2D rb;
     BoxCollider2D col;
     SpriteRenderer sr;
@@ -25,6 +26,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<BoxCollider2D>();
         sr = GetComponent<SpriteRenderer>();
+        an = GetComponent<Animator>();
 
         moveAction = InputSystem.actions.FindAction("Player/Move");
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
@@ -38,10 +40,13 @@ public class PlayerController : MonoBehaviour
         float x = moveAction.ReadValue<Vector2>().x;
         if (Mathf.Abs(x) > 0.2f)
         {
+
+            an.SetBool("IsMoving", true);
             moveInput = Mathf.Sign(x);
         }
         else
         {
+            an.SetBool("IsMoving", false);
             moveInput = 0f;
         }
 
